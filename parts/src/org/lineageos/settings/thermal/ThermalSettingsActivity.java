@@ -18,10 +18,12 @@ package org.lineageos.settings.thermal;
 
 import android.os.Bundle;
 import android.view.MenuItem;
+
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity;
 import com.android.settingslib.widget.R;
 
 public class ThermalSettingsActivity extends CollapsingToolbarBaseActivity {
+
     private static final String TAG_THERMAL = "thermal";
 
     @Override

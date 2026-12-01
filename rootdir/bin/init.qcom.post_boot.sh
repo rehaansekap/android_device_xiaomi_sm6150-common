@@ -307,13 +307,12 @@ esac
     echo 1 > /proc/sys/kernel/sched_boost
     echo 1 > /proc/sys/kernel/sched_child_runs_first
     echo 1 > /proc/sys/kernel/sched_cstate_aware
-    echo 0 > /proc/sys/kernel/sched_energy_aware
+    echo 1 > /proc/sys/kernel/sched_energy_aware
     echo 1 > /proc/sys/kernel/sched_sync_hint_enable
-    echo 6000000 > /proc/sys/kernel/sched_latency_ns
-    echo 1000000 > /proc/sys/kernel/sched_min_granularity_ns
-    echo 500000 > /proc/sys/kernel/sched_wakeup_granularity_ns
+    echo 10000000 > /proc/sys/kernel/sched_latency_ns
+    echo 1500000 > /proc/sys/kernel/sched_min_granularity_ns
+    echo 1000000 > /proc/sys/kernel/sched_wakeup_granularity_ns
     echo 250000 > /proc/sys/kernel/sched_migration_cost_ns
-    echo 64 > /proc/sys/kernel/sched_nr_migrate
     echo 8000000 > /proc/sys/kernel/sched_burst_cache_lifetime
     echo 2 > /proc/sys/kernel/sched_burst_fork_atavistic
     echo 12 > /proc/sys/kernel/sched_burst_penalty_offset
@@ -325,33 +324,24 @@ esac
     echo 50 > /proc/sys/kernel/sched_rr_timeslice_ms
     
     # Manipulated Memory Management
-    echo 160 > /proc/sys/vm/swappiness
+    echo 80 > /proc/sys/vm/swappiness
     echo 35 > /proc/sys/vm/watermark_scale_factor
-    echo 30 > /proc/sys/vm/dirty_ratio
-    echo 10 > /proc/sys/vm/dirty_background_ratio
+    echo 20 > /proc/sys/vm/dirty_ratio
+    echo 5 > /proc/sys/vm/dirty_background_ratio
     echo 150 > /proc/sys/vm/dirty_writeback_centisecs
     echo 1500 > /proc/sys/vm/dirty_expire_centisecs
-    echo 131072 > /proc/sys/vm/extra_free_kbytes
+    echo 24576 > /proc/sys/vm/extra_free_kbytes
     echo 32768 > /proc/sys/vm/min_free_kbytes
-    echo 1 > /proc/sys/vm/overcommit_memory
+    echo 0 > /proc/sys/vm/overcommit_memory
     echo 80 > /proc/sys/vm/overcommit_ratio
-    echo 1 > /proc/sys/vm/oom_kill_allocating_task
+    echo 0 > /proc/sys/vm/oom_kill_allocating_task
     echo 0 > /proc/sys/vm/oom_dump_tasks
     echo 0 > /proc/sys/vm/page-cluster
 
 function configure_read_ahead_kb_values() {
-    MemTotalStr=`cat /proc/meminfo | grep MemTotal`
-    MemTotal=${MemTotalStr:16:8}
-
-    # Set 128 for <= 3GB &
-    # set 512 for >= 4GB targets.
-    if [ $MemTotal -le 3145728 ]; then
-        read_ahead=128
-        nr_requests=128
-    else
-        read_ahead=512
-        nr_requests=256
-    fi
+    # Set 128 for UFS queues across targets to avoid sequential read-ahead overhead.
+    read_ahead=128
+    nr_requests=128
 
     # UFS, so the queue lives on sda and its dm targets.
     for blk in /sys/block/sd* /sys/block/dm-*; do

@@ -55,3 +55,14 @@ ro.zram.periodic_wb_delay_hours=24
 ro.surface_flinger.blur_disabled_by_default=true
 ro.surface_flinger.game_default_frame_rate_override=120
 ro.surface_flinger.use_frame_rate_api=true
+
+# LMKD PSI tuning
+ro.lmk.use_psi=true
+ro.lmk.psi_partial_stall_ms=70
+ro.lmk.psi_complete_stall_ms=700
+ro.lmk.thrashing_limit=100
+ro.lmk.thrashing_limit_decay=10
+ro.lmk.swap_free_low_percentage=10
+ro.lmk.kill_heaviest_task=true
+activity_manager.max_cached_processes=64
+

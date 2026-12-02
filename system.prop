@@ -59,10 +59,10 @@ ro.surface_flinger.use_frame_rate_api=true
 # LMKD PSI tuning
 ro.lmk.use_psi=true
 ro.lmk.psi_partial_stall_ms=70
-ro.lmk.psi_complete_stall_ms=400
-ro.lmk.thrashing_limit=60
+ro.lmk.psi_complete_stall_ms=350
+ro.lmk.thrashing_limit=45
 ro.lmk.thrashing_limit_decay=15
-ro.lmk.swap_free_low_percentage=15
+ro.lmk.swap_free_low_percentage=20
 ro.lmk.kill_heaviest_task=true
-activity_manager.max_cached_processes=48
+activity_manager.max_cached_processes=32
 

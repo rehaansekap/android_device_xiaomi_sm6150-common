@@ -325,7 +325,7 @@ esac
     
     # Manipulated Memory Management
     echo 80 > /proc/sys/vm/swappiness
-    echo 35 > /proc/sys/vm/watermark_scale_factor
+    echo 25 > /proc/sys/vm/watermark_scale_factor
     echo 20 > /proc/sys/vm/dirty_ratio
     echo 5 > /proc/sys/vm/dirty_background_ratio
     echo 150 > /proc/sys/vm/dirty_writeback_centisecs

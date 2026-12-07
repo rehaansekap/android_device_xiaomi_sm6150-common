@@ -14,6 +14,10 @@
 # limitations under the License.
 #
 
+# Board platform (also set in BoardConfigCommon.mk, but QCOM common
+# needs it during product config, before BoardConfig is loaded).
+TARGET_BOARD_PLATFORM := sm6150
+
 $(call inherit-product, $(SRC_TARGET_DIR)/product/non_ab_device.mk)
 
 # Setup dalvik vm configs

@@ -3,3 +3,6 @@ type sysfs_torch, fs_type, sysfs_type;
 
 # Touchpanel
 type sysfs_touchpanel, fs_type, sysfs_type;
+
+# LIRC device node (/dev/spidev*.1)
+type lirc_device, dev_type;

@@ -231,9 +231,11 @@ service vendor.nv_mac /vendor/bin/nv_mac
     oneshot
 
 on boot
-    # Awinic LRA haptic sysfs permissions
+    # Awinic LRA haptic sysfs permissions (AW8624: 2-005a, AW8622x: 2-0058)
     chown system system /sys/bus/i2c/drivers/awinic_haptic/2-005a/f0_save
     chown system system /sys/bus/i2c/drivers/awinic_haptic/2-005a/osc_save
+    chown system system /sys/bus/i2c/drivers/awinic_haptic/2-0058/f0_save
+    chown system system /sys/bus/i2c/drivers/awinic_haptic/2-0058/osc_save
     chown system system /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-005a/activate
     chown system system /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-005a/duration
     chown system system /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-005a/index
@@ -242,3 +244,13 @@ on boot
     chown system system /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-005a/state
     chown system system /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-005a/loop
     chown system system /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-005a/seq
+    chown system system /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-0058/activate
+    chown system system /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-0058/duration
+    chown system system /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-0058/index
+    chown system system /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-0058/rtp
+    chown system system /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-0058/gain
+    chown system system /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-0058/state
+    chown system system /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-0058/loop
+    chown system system /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-0058/seq
+    chown system system /sys/class/qcom-haptics/primitive_duration
+    chmod 0660 /sys/class/qcom-haptics/primitive_duration

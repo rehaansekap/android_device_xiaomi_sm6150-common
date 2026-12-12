@@ -96,3 +96,10 @@ genfscon sysfs /devices/platform/soc/a8c000.i2c/i2c-2/2-005a/index u:object_r:sy
 genfscon sysfs /devices/platform/soc/a8c000.i2c/i2c-2/2-005a/rtp u:object_r:sysfs_vibrator:s0
 genfscon sysfs /devices/platform/soc/a8c000.i2c/i2c-2/2-005a/gain u:object_r:sysfs_vibrator:s0
 genfscon sysfs /devices/platform/soc/a8c000.i2c/i2c-2/2-005a/state u:object_r:sysfs_vibrator:s0
+genfscon sysfs /devices/platform/soc/a8c000.i2c/i2c-2/2-0058/activate u:object_r:sysfs_vibrator:s0
+genfscon sysfs /devices/platform/soc/a8c000.i2c/i2c-2/2-0058/duration u:object_r:sysfs_vibrator:s0
+genfscon sysfs /devices/platform/soc/a8c000.i2c/i2c-2/2-0058/index u:object_r:sysfs_vibrator:s0
+genfscon sysfs /devices/platform/soc/a8c000.i2c/i2c-2/2-0058/rtp u:object_r:sysfs_vibrator:s0
+genfscon sysfs /devices/platform/soc/a8c000.i2c/i2c-2/2-0058/gain u:object_r:sysfs_vibrator:s0
+genfscon sysfs /devices/platform/soc/a8c000.i2c/i2c-2/2-0058/state u:object_r:sysfs_vibrator:s0
+genfscon sysfs /class/qcom-haptics u:object_r:sysfs_vibrator:s0

@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2015 The CyanogenMod Project
- *               2017-2020 The LineageOS Project
+ *               2017-2026 The LineageOS Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -20,8 +20,8 @@ package org.lineageos.settings;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.util.Log;
+
 import org.lineageos.settings.doze.DozeUtils;
 import org.lineageos.settings.thermal.ThermalUtils;
 
@@ -31,13 +31,37 @@ public class BootCompletedReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(final Context context, Intent intent) {
-        Log.d(TAG, "Received intent: " + intent.getAction());
-        if (!intent.getAction().equals(Intent.ACTION_LOCKED_BOOT_COMPLETED)) {
-            return;
+        if (DEBUG) Log.i(TAG, "Received intent: " + intent.getAction());
+        switch (intent.getAction()) {
+            case Intent.ACTION_LOCKED_BOOT_COMPLETED -> handleLockedBootCompleted(context);
+            case Intent.ACTION_BOOT_COMPLETED -> handleBootCompleted();
+            default -> {}
         }
+    }
 
-        Log.i(TAG, "Boot completed, starting services");
-	DozeUtils.onBootCompleted(context);
-        ThermalUtils.startService(context);
+    private void handleLockedBootCompleted(Context context) {
+        if (DEBUG) Log.i(TAG, "Handling locked boot completed.");
+        try {
+            startServices(context);
+        } catch (Exception e) {
+            Log.e(TAG, "Error during locked boot completed processing", e);
+        }
+    }
+
+    private void handleBootCompleted() {
+        if (DEBUG) Log.i(TAG, "Handling boot completed.");
+    }
+
+    private void startServices(Context context) {
+        if (DEBUG) Log.i(TAG, "Starting services...");
+
+        DozeUtils.onBootCompleted(context);
+
+        ThermalUtils.getInstance(context).startService();
+
+        if (androidx.preference.PreferenceManager.getDefaultSharedPreferences(context)
+                .getBoolean(Constants.KEY_THERMAL_LIMITER, false)) {
+            org.lineageos.settings.thermallimiter.ThermalLimiter.startMonitoring(context);
+        }
     }
 }

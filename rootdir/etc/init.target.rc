@@ -34,16 +34,17 @@ on early-init
     setprop vendor.usb.product_string ${ro.product.vendor.model}
 
 on init
-    # CPU Boost
-    write /sys/devices/system/cpu/cpu_boost/input_boost_ms 200
-    write /sys/devices/system/cpu/cpu_boost/input_boost_freq "0:1651200 1:1651200 2:1651200 3:1651200 4:1651200 5:1651200 6:1651200 7:1862400"
-    write /sys/devices/system/cpu/cpu_boost/sched_boost_on_input 2
+    # Let surfaceflinger use the big cluster
+    mkdir /dev/cpuset/surfaceflinger 0775 system system
+    write /dev/cpuset/surfaceflinger/cpus 0-7
+    write /dev/cpuset/surfaceflinger/mems 0
+    chown system system /dev/cpuset/surfaceflinger/tasks
+    chown system system /dev/cpuset/surfaceflinger/cgroup.procs
+    chmod 0664 /dev/cpuset/surfaceflinger/tasks
+    chmod 0664 /dev/cpuset/surfaceflinger/cgroup.procs
 
     # CPUSets
     write /dev/cpuset/background/cpus 0-1
-
-    # Enable suspend to RAM
-    write /sys/power/mem_sleep "deep"
 
     # Goodix fingerprint
     chmod 0666 /dev/goodix_fp
@@ -56,17 +57,8 @@ on init
 
     write /sys/module/qpnp_rtc/parameters/poweron_alarm 1
 
-    # Boot time fs tuning
-    write /sys/block/sda/queue/iostats 0
-    write /sys/block/sda/queue/scheduler cfq
-    write /sys/block/sda/queue/iosched/slice_idle 0
-    write /sys/block/sda/queue/read_ahead_kb 2048
-    write /sys/block/sda/queue/nr_requests 256
-    write /sys/block/sde/queue/iostats 0
-    write /sys/block/sde/queue/scheduler cfq
-    write /sys/block/sde/queue/iosched/slice_idle 0
-    write /sys/block/sde/queue/read_ahead_kb 2048
-    write /sys/block/sde/queue/nr_requests 256
+    # ZRAM setup
+    write /sys/block/zram0/comp_algorithm lz4
 
 on fs
     mount_all --early
@@ -94,18 +86,9 @@ on post-fs-data
     mkdir /mnt/vendor/persist/fpc 0770 system system
     mkdir /data/vendor/fpdump 0770 system system
 
-on early-boot
-    # Sony Dolby
-    mkdir /data/vendor/dolby 0770 media media
-    mkdir /data/vendor/multimedia 0775 system system
-
 on boot
     start rmt_storage
     start rfs_access
-
-    # Set thermal mode to evaluation
-    chown system system /sys/class/thermal/thermal_message/sconfig
-    write /sys/class/thermal/thermal_message/sconfig 10
 
     # Set doze mode permissions
     chown system system /sys/devices/platform/soc/soc:qcom,dsi-display/doze_mode
@@ -126,7 +109,6 @@ on boot
     chown system system /sys/bus/platform/devices/soc:fingerprint_fpc/request_vreg
     chown system system /sys/bus/platform/devices/soc:fingerprint_fpc/simulate_irq
     chown system system /sys/bus/platform/devices/soc:fingerprint_fpc/finger_irq
-    chown system system /sys/bus/platform/devices/soc:fingerprint_fpc/request_vreg
     chown system system /sys/bus/platform/devices/soc:fingerprint_fpc/power_cfg
     chown system system /sys/bus/platform/devices/soc:fingerprint_fpc/compatible_all
 
@@ -136,28 +118,76 @@ on boot
 
     # Create fingerprint related directory
     mkdir /mnt/vendor/persist/goodix 0770 system system
-    mkdir /mnt/vendor/persist/fpc 0770 system system
 
     # Touchpanel
     chmod 0664 /sys/devices/virtual/touch/touch_dev/double_tap
     chown system system /sys/devices/virtual/touch/touch_dev/double_tap
 
+    # Thermal
+    chown system system /sys/class/thermal/thermal_message/sconfig
+    chmod 0664 /sys/class/thermal/thermal_message/sconfig
+
+    # CPU core control and cpufreq (XiaomiParts)
+    chown system system /sys/devices/system/cpu/cpu0/online
+    chown system system /sys/devices/system/cpu/cpu1/online
+    chown system system /sys/devices/system/cpu/cpu2/online
+    chown system system /sys/devices/system/cpu/cpu3/online
+    chown system system /sys/devices/system/cpu/cpu4/online
+    chown system system /sys/devices/system/cpu/cpu5/online
+    chown system system /sys/devices/system/cpu/cpu6/online
+    chown system system /sys/devices/system/cpu/cpu7/online
+    chmod 0660 /sys/devices/system/cpu/cpu0/online
+    chmod 0660 /sys/devices/system/cpu/cpu1/online
+    chmod 0660 /sys/devices/system/cpu/cpu2/online
+    chmod 0660 /sys/devices/system/cpu/cpu3/online
+    chmod 0660 /sys/devices/system/cpu/cpu4/online
+    chmod 0660 /sys/devices/system/cpu/cpu5/online
+    chmod 0660 /sys/devices/system/cpu/cpu6/online
+    chmod 0660 /sys/devices/system/cpu/cpu7/online
+    chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
+    chown system system /sys/devices/system/cpu/cpufreq/policy6/scaling_governor
+    chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
+    chown system system /sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq
+    chmod 0664 /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
+    chmod 0664 /sys/devices/system/cpu/cpufreq/policy6/scaling_governor
+    chmod 0664 /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
+    chmod 0664 /sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq
+
+    # GPU control (XiaomiParts)
+    chown system system /sys/class/kgsl/kgsl-3d0/devfreq/governor
+    chown system system /sys/class/kgsl/kgsl-3d0/devfreq/min_freq
+    chown system system /sys/class/kgsl/kgsl-3d0/devfreq/max_freq
+    chown system system /sys/class/kgsl/kgsl-3d0/max_gpuclk
+    chown system system /sys/class/kgsl/kgsl-3d0/force_clk_on
+    chown system system /sys/class/kgsl/kgsl-3d0/force_bus_on
+    chown system system /sys/class/kgsl/kgsl-3d0/force_rail_on
+    chown system system /sys/class/kgsl/kgsl-3d0/force_no_nap
+    chown system system /sys/class/kgsl/kgsl-3d0/bus_split
+    chmod 0664 /sys/class/kgsl/kgsl-3d0/devfreq/governor
+    chmod 0664 /sys/class/kgsl/kgsl-3d0/devfreq/min_freq
+    chmod 0664 /sys/class/kgsl/kgsl-3d0/devfreq/max_freq
+    chmod 0664 /sys/class/kgsl/kgsl-3d0/max_gpuclk
+    chmod 0664 /sys/class/kgsl/kgsl-3d0/force_clk_on
+    chmod 0664 /sys/class/kgsl/kgsl-3d0/force_bus_on
+    chmod 0664 /sys/class/kgsl/kgsl-3d0/force_rail_on
+    chmod 0664 /sys/class/kgsl/kgsl-3d0/force_no_nap
+    chmod 0664 /sys/class/kgsl/kgsl-3d0/bus_split
+
+    write /sys/block/sda/queue/wbt_lat_usec 75000
+
 on property:sys.boot_completed=1
     # ZRAM setup
     write /proc/sys/vm/page-cluster 0
-    write /sys/block/zram0/comp_algorithm zstd
-    write /sys/block/zram0/use_dedup 1
+    write /sys/block/zram0/comp_algorithm lz4
 
     # Enable ZRAM on boot_complete
     swapon_all /vendor/etc/fstab.zram
 
-    # Runtime fs tuning
-    write /sys/block/sda/queue/read_ahead_kb 128
-    write /sys/block/sda/queue/nr_requests 128
-    write /sys/block/sda/queue/iostats 1
-    write /sys/block/sde/queue/read_ahead_kb 128
-    write /sys/block/sde/queue/nr_requests 128
-    write /sys/block/sde/queue/iostats 1
+    # VM reclaim & watermark tuning
+    write /proc/sys/vm/min_free_kbytes 16384
+    write /proc/sys/vm/watermark_scale_factor 10
+    write /proc/sys/vm/extra_free_kbytes 24576
+    write /proc/sys/vm/swappiness 80
 
 service vendor.pd_mapper /vendor/bin/pd-mapper
     class core
@@ -191,10 +221,6 @@ on property:sys.shutdown.requested=*
     stop vendor.per_proxy
 
 on charger
-    wait /dev/block/platform/soc/1da4000.ufshc/by-name/system
-    mount ext4 /dev/block/platform/soc/1da4000.ufshc/by-name/system / ro barrier=1
-
-    wait /dev/block/platform/soc/1da4000.ufshc/by-name/persist
     mount ext4 /dev/block/bootdevice/by-name/persist /mnt/vendor/persist nosuid nodev barrier=1
 
     start vendor.hvdcp_opti

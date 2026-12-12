@@ -6,7 +6,22 @@ binder_call(system_app, hal_motor)
 
 allow system_app sysfs_doze:file rw_file_perms;
 
+allow system_app sysfs_thermal:dir r_dir_perms;
 allow system_app sysfs_thermal:file rw_file_perms;
+allow system_app sysfs_thermal:lnk_file r_file_perms;
+
+# XiaomiParts CPU, GPU, and telemetry access
+allow system_app sysfs_devices_system_cpu:dir r_dir_perms;
+allow system_app sysfs_devices_system_cpu:file rw_file_perms;
+allow system_app sysfs_devices_system_cpu:lnk_file r_file_perms;
+allow system_app proc_stat:file r_file_perms;
+allow system_app vendor_sysfs_kgsl:dir r_dir_perms;
+allow system_app vendor_sysfs_kgsl:file rw_file_perms;
+allow system_app vendor_sysfs_kgsl:lnk_file r_file_perms;
+allow system_app vendor_sysfs_kgsl_gpuclk:file rw_file_perms;
+allow system_app vendor_sysfs_kgsl_max_gpuclk:file rw_file_perms;
+allow system_app vendor_sysfs_kgsl_gpu_model:file r_file_perms;
+allow system_app vendor_sysfs_kgsl_gpubusy:file r_file_perms;
 
 allow system_app { motor_device vendor_sysfs_graphics sysfs_leds }:dir search;
 allow system_app { cgroup vendor_sysfs_graphics }:file rw_file_perms;

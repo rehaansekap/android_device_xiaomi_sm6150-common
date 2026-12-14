@@ -58,3 +58,6 @@ ro.zram.periodic_wb_delay_hours=24
 ro.surface_flinger.blur_disabled_by_default=true
 ro.surface_flinger.game_default_frame_rate_override=120
 ro.surface_flinger.use_frame_rate_api=true
+
+# Pin camera app in RAM (PinnerService)
+persist.device_config.runtime_native_boot.pin_camera=true

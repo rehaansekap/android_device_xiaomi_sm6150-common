@@ -71,6 +71,11 @@ on fs
     mkdir /mnt/vendor/persist/camera 0777 root root
 
 on late-fs
+    # Start early_hal (keystore2, keymaster) before mounting /data: vold's
+    # metadata decryption waits for keystore2, while init.rc's own
+    # `class_start early_hal` runs after this action. Without this, init
+    # blocks in mount_all --late -> vdc -> vold -> keystore2 deadlock.
+    class_start early_hal
     mount_all --late
 
 on post-fs-data

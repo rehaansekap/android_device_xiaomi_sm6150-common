@@ -17,6 +17,8 @@
 
 package org.lineageos.settings.corecontrol
 
+import org.lineageos.settings.ui.compat.*
+
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
@@ -51,8 +53,7 @@ import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Divider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -156,7 +157,7 @@ private fun canOfflineCore(core: Int, coreStates: Map<Int, Boolean>): Boolean {
     return true
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CoreControlScreen(onBackPressed: () -> Unit) {
     val context = LocalContext.current
@@ -387,7 +388,7 @@ fun CoreControlScreen(onBackPressed: () -> Unit) {
                             )
 
                             if (i < LITTLE_CORES - 1) {
-                                HorizontalDivider(
+                                Divider(
                                     modifier = Modifier.padding(horizontal = 16.dp),
                                     thickness = 1.dp,
                                     color = MaterialTheme.colorScheme.outlineVariant
@@ -445,7 +446,7 @@ fun CoreControlScreen(onBackPressed: () -> Unit) {
                             )
 
                             if (i < 7) {
-                                HorizontalDivider(
+                                Divider(
                                     modifier = Modifier.padding(horizontal = 16.dp),
                                     thickness = 1.dp,
                                     color = MaterialTheme.colorScheme.outlineVariant
@@ -498,7 +499,6 @@ private fun buildCoreSubtitle(
     return if (parts.isEmpty()) "Active" else parts.joinToString(" · ")
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun CoreRowItem(
     coreIndex: Int,

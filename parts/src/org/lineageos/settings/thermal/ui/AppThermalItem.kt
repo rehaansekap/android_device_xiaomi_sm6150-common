@@ -6,6 +6,8 @@
 
 package org.lineageos.settings.thermal.ui
 
+import org.lineageos.settings.ui.compat.*
+
 import android.graphics.drawable.Drawable
 import android.widget.ImageView
 import androidx.compose.foundation.clickable

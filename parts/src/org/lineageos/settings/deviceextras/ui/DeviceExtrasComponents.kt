@@ -1,9 +1,10 @@
 @file:OptIn(
     androidx.compose.material3.ExperimentalMaterial3Api::class,
-    androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class,
 )
 
 package org.lineageos.settings.deviceextras.ui
+
+import org.lineageos.settings.ui.compat.*
 
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedContent
@@ -26,8 +27,8 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Info
@@ -172,7 +173,7 @@ internal fun ExtrasScaffold(
             ),
             modifier = Modifier.padding(start = 12.dp).size(48.dp),
         ) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.device_back))
+            Icon(Icons.Filled.ArrowBack, stringResource(R.string.device_back))
         }
     }
     Scaffold(
@@ -361,7 +362,7 @@ internal fun NavigationCard(
                 Row(verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     if (inlineDetail) Text(detail, style = MaterialTheme.typography.bodySmall)
-                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null)
+                    Icon(Icons.Filled.KeyboardArrowRight, null)
                 }
             },
         ) {

@@ -11,6 +11,8 @@
 
 package org.lineageos.settings.kernelmanager
 
+import org.lineageos.settings.ui.compat.*
+
 import android.os.Bundle
 import android.widget.Toast
 import org.lineageos.settings.PartsComposeActivity
@@ -51,12 +53,11 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Divider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -122,7 +123,7 @@ class KernelManagerActivity : PartsComposeActivity() {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun KernelManagerScreen(
     viewModel: KernelManagerViewModel,
@@ -346,7 +347,7 @@ fun CpuInfoCard(
                 }
             }
 
-            HorizontalDivider(
+            Divider(
                 color = MaterialTheme.colorScheme.outlineVariant,
                 thickness = 1.dp
             )

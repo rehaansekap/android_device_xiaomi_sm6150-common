@@ -17,10 +17,11 @@
 
 @file:OptIn(
     androidx.compose.material3.ExperimentalMaterial3Api::class,
-    androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class,
 )
 
 package org.lineageos.settings.onyxparts
+
+import org.lineageos.settings.ui.compat.*
 
 import android.content.Intent
 import android.os.SystemProperties
@@ -44,13 +45,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForwardIos
+import androidx.compose.material.icons.rounded.ArrowForwardIos
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -71,8 +72,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.graphics.shapes.Morph
-import androidx.graphics.shapes.RoundedPolygon
 import kotlinx.coroutines.launch
 import org.lineageos.settings.R
 import org.lineageos.settings.corecontrol.CoreControlActivity
@@ -86,7 +85,6 @@ import org.lineageos.settings.ui.components.ExpressivePageHeading
 import org.lineageos.settings.ui.components.ExpressivePolygonShapes
 import org.lineageos.settings.ui.components.ExpressiveTopAppBar
 import org.lineageos.settings.ui.components.ModernSettingActionRow
-import org.lineageos.settings.ui.components.MorphShape
 import org.lineageos.settings.ui.components.connectedGridShape
 import org.lineageos.settings.ui.components.connectedItemShape
 import org.lineageos.settings.ui.components.rememberPolygonBadgeShape
@@ -287,9 +285,6 @@ fun HeroBanner(scrollValue: Int = 0) {
         ),
         label = "hero_emblem_rotation"
     )
-    val heroMorph = remember {
-        Morph(MaterialShapes.Cookie9Sided, MaterialShapes.SoftBurst)
-    }
     val parallaxOffset = scrollValue * 0.15f
 
     Card(
@@ -381,7 +376,7 @@ fun HeroBanner(scrollValue: Int = 0) {
                         rotationZ = emblemRotation
                         translationY = parallaxOffset * 0.35f
                     }
-                    .clip(MorphShape(heroMorph, morphProgress))
+                    .clip(RoundedCornerShape((14f + 20f * morphProgress).dp))
                     .background(MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.14f)),
                 contentAlignment = Alignment.Center
             ) {
@@ -399,7 +394,7 @@ fun HeroBanner(scrollValue: Int = 0) {
 @Composable
 private fun HardwareEngineGridCard(
     feature: OnyxFeature,
-    polygon: RoundedPolygon,
+    polygon: Shape,
     shape: Shape,
     modifier: Modifier = Modifier
 ) {
@@ -446,7 +441,7 @@ private fun HardwareEngineGridCard(
                 }
 
                 Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.ArrowForwardIos,
+                    imageVector = Icons.Rounded.ArrowForwardIos,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(16.dp)

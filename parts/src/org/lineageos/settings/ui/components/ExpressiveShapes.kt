@@ -16,6 +16,8 @@
 
 package org.lineageos.settings.ui.components
 
+import org.lineageos.settings.ui.compat.*
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -24,10 +26,7 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.toPath
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,48 +34,40 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
-import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Outline
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.graphics.shapes.Morph
-import androidx.graphics.shapes.RoundedPolygon
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 class MorphShape(
-    private val morph: Morph,
-    private val progress: Float,
+    private val cornerRadius: Dp,
 ) : Shape {
     override fun createOutline(
         size: Size,
         layoutDirection: LayoutDirection,
         density: Density,
     ): Outline {
-        val path = morph.toPath(progress = progress, path = Path())
-        val matrix = Matrix().apply {
-            scale(size.width, size.height)
-        }
-        path.transform(matrix)
-        val center = Offset(size.width / 2f, size.height / 2f)
-        val pathCenter = path.getBounds().center
-        path.translate(center - pathCenter)
-        return Outline.Generic(path)
+        val radius = with(density) { cornerRadius.toPx() }
+        return Outline.Rounded(
+            RoundRect(
+                left = 0f,
+                top = 0f,
+                right = size.width,
+                bottom = size.height,
+                cornerRadius = CornerRadius(radius, radius),
+            )
+        )
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-fun rememberPolygonBadgeShape(polygon: RoundedPolygon): Shape {
-    val morph = remember(polygon) { Morph(MaterialShapes.Circle, polygon) }
-    return remember(morph) { MorphShape(morph, 1f) }
-}
+fun rememberPolygonBadgeShape(shape: Shape): Shape = shape
 
 fun connectedItemShape(index: Int, count: Int): RoundedCornerShape {
     if (count <= 1) return RoundedCornerShape(20.dp)
@@ -97,7 +88,6 @@ fun connectedGridShape(index: Int): RoundedCornerShape {
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 fun Modifier.squishable(
     enabled: Boolean = true,
     scaleDown: Float = 0.95f
@@ -134,7 +124,6 @@ fun Modifier.squishable(
         }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun tileSelectionBorder(selected: Boolean): BorderStroke {
     val width by animateDpAsState(
@@ -151,11 +140,10 @@ fun tileSelectionBorder(selected: Boolean): BorderStroke {
     return BorderStroke(width, color)
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 object ExpressivePolygonShapes {
-    val GpuPolygon: RoundedPolygon = MaterialShapes.Cookie9Sided
-    val ThermalPolygon: RoundedPolygon = MaterialShapes.SoftBurst
-    val CoreControlPolygon: RoundedPolygon = MaterialShapes.Sunny
-    val KernelPolygon: RoundedPolygon = MaterialShapes.Flower
-    val DialogPolygon: RoundedPolygon = MaterialShapes.PuffyDiamond
+    val GpuPolygon: Shape = RoundedCornerShape(38)
+    val ThermalPolygon: Shape = RoundedCornerShape(50)
+    val CoreControlPolygon: Shape = RoundedCornerShape(30)
+    val KernelPolygon: Shape = RoundedCornerShape(44)
+    val DialogPolygon: Shape = RoundedCornerShape(32)
 }

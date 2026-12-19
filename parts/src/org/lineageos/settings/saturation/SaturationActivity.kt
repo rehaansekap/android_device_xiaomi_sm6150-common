@@ -18,10 +18,11 @@
 @file:OptIn(
     androidx.compose.foundation.ExperimentalFoundationApi::class,
     androidx.compose.material3.ExperimentalMaterial3Api::class,
-    androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class,
 )
 
 package org.lineageos.settings.saturation
+
+import org.lineageos.settings.ui.compat.*
 
 import android.content.Context
 import android.os.Bundle

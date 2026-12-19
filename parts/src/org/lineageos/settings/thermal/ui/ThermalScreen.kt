@@ -6,6 +6,8 @@
 
 package org.lineageos.settings.thermal.ui
 
+import org.lineageos.settings.ui.compat.*
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.expandVertically

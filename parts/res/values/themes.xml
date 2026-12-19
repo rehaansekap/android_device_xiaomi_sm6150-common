@@ -30,4 +30,8 @@
         <item name="alertDialogTheme">@style/Theme.AlertDialog.SettingsLib</item>
     </style>
 
+
+    <!-- Material3 Expressive variant of the SubSettings theme (XiaomiParts) -->
+    <style name="Theme.SubSettingsBase.Expressive" parent="Theme.SubSettingsBase" />
+
 </resources>

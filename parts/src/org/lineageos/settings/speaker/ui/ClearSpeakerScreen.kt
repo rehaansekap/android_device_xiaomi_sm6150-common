@@ -6,10 +6,11 @@
 
 @file:OptIn(
     androidx.compose.material3.ExperimentalMaterial3Api::class,
-    androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class,
 )
 
 package org.lineageos.settings.speaker.ui
+
+import org.lineageos.settings.ui.compat.*
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.LinearEasing
@@ -36,7 +37,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularWavyProgressIndicator
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LargeFloatingActionButton
@@ -116,12 +117,11 @@ fun ClearSpeakerScreen(
                     .aspectRatio(1f),
                 contentAlignment = Alignment.Center
             ) {
-                CircularWavyProgressIndicator(
-                    progress = { progress },
+                CircularProgressIndicator(
+                    progress = progress,
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(20.dp),
-                    amplitude = { if (isPlaying) 1f else 0.1f }
+                        .padding(20.dp)
                 )
 
                 var isPressedDown by remember { mutableStateOf(false) }

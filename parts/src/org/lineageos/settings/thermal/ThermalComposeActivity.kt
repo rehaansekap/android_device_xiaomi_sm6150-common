@@ -5,6 +5,8 @@
 
 package org.lineageos.settings.thermal
 
+import org.lineageos.settings.ui.compat.*
+
 import android.content.Context
 import android.content.pm.LauncherApps
 import android.os.Bundle

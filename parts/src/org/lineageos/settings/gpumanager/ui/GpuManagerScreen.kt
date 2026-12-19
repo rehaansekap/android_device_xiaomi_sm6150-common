@@ -11,6 +11,8 @@
 
 package org.lineageos.settings.gpumanager.ui
 
+import org.lineageos.settings.ui.compat.*
+
 import android.widget.Toast
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -44,12 +46,11 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Divider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -89,7 +90,7 @@ import org.lineageos.settings.ui.theme.ExpressiveTypography
 import org.lineageos.settings.utils.formatFrequencyFromHz
 import org.lineageos.settings.utils.rememberHapticFeedback
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GpuManagerScreen(
     viewModel: GpuManagerViewModel,
@@ -340,7 +341,7 @@ fun GpuInfoCard(
                 }
             }
 
-            HorizontalDivider(
+            Divider(
                 color = MaterialTheme.colorScheme.outlineVariant,
                 thickness = 1.dp
             )

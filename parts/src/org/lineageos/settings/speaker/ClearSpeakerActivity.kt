@@ -6,6 +6,8 @@
 
 package org.lineageos.settings.speaker
 
+import org.lineageos.settings.ui.compat.*
+
 import android.os.Bundle
 import org.lineageos.settings.PartsComposeActivity
 import androidx.activity.compose.setContent

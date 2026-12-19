@@ -1,6 +1,7 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 
 package org.lineageos.settings.deviceextras.ui
+
+import org.lineageos.settings.ui.compat.*
 
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -22,7 +23,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.delay
@@ -60,7 +60,7 @@ fun attachDeviceExtrasUi(activity: ComponentActivity, appsOnly: Boolean) {
 
 @Composable
 private fun DeviceExtrasRoot(model: DeviceExtrasViewModel, appsOnly: Boolean, finish: () -> Unit) {
-    val state by model.state.collectAsStateWithLifecycle()
+    val state by model.state.collectAsState()
     var page by rememberSaveable { mutableStateOf(if (appsOnly) "apps" else "home") }
     val savedPages = rememberSaveableStateHolder()
     val snackbar = remember { SnackbarHostState() }

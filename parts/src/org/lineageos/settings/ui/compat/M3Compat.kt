@@ -80,3 +80,21 @@ object MotionSchemeCompat {
 }
 
 val MaterialTheme.motionScheme: MotionSchemeCompat get() = MotionSchemeCompat
+
+// androidx.activity 1.8+ enableEdgeToEdge() compatibility for activity 1.5.
+fun androidx.activity.ComponentActivity.enableEdgeToEdge() {
+    androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
+    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+        window.isStatusBarContrastEnforced = false
+        window.isNavigationBarContrastEnforced = false
+    }
+    window.statusBarColor = android.graphics.Color.TRANSPARENT
+    window.navigationBarColor = android.graphics.Color.TRANSPARENT
+}
+
+// Compose runtime 1.5+ mutableIntStateOf / mutableFloatStateOf compatibility.
+fun mutableIntStateOf(value: Int): androidx.compose.runtime.MutableState<Int> =
+    androidx.compose.runtime.mutableStateOf(value)
+
+fun mutableFloatStateOf(value: Float): androidx.compose.runtime.MutableState<Float> =
+    androidx.compose.runtime.mutableStateOf(value)

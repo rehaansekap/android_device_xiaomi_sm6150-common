@@ -1,8 +1,13 @@
 @file:OptIn(
     androidx.compose.material3.ExperimentalMaterial3Api::class,
+    androidx.compose.animation.ExperimentalAnimationApi::class,
 )
 
 package org.lineageos.settings.deviceextras.ui
+
+import androidx.compose.animation.with
+
+import androidx.compose.material.ripple.rememberRipple
 
 import org.lineageos.settings.ui.compat.*
 
@@ -16,7 +21,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
@@ -60,7 +64,7 @@ import org.lineageos.settings.ui.theme.expressiveBounceClick
 internal fun touchAction(action: () -> Unit): () -> Unit {
     val haptics = LocalHapticFeedback.current
     return {
-        haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
+        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
         action()
     }
 }
@@ -121,12 +125,12 @@ internal fun ExtrasListItem(
     )
     val action = if (checked == null) {
         Modifier.clickable(
-            interactionSource = interaction, indication = ripple(), enabled = enabled,
+            interactionSource = interaction, indication = rememberRipple(), enabled = enabled,
             role = role, onClick = onClick,
         )
     } else {
         Modifier.toggleable(
-            value = checked, interactionSource = interaction, indication = ripple(),
+            value = checked, interactionSource = interaction, indication = rememberRipple(),
             enabled = enabled, role = role, onValueChange = { onClick() },
         )
     }
@@ -166,7 +170,6 @@ internal fun ExtrasScaffold(
     val navigation: @Composable () -> Unit = {
         FilledTonalIconButton(
             onClick = touchAction(onBack),
-            shapes = IconButtonDefaults.shapes(),
             colors = IconButtonDefaults.filledTonalIconButtonColors(
                 containerColor = MaterialTheme.colorScheme.surfaceBright,
                 contentColor = MaterialTheme.colorScheme.onSurface,
@@ -181,34 +184,23 @@ internal fun ExtrasScaffold(
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
         contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
-            TwoRowsTopAppBar(
-                title = { expanded ->
-                    Text(title,
-                        style = when {
-                            !expanded -> MaterialTheme.typography.titleLargeEmphasized
-                            large -> MaterialTheme.typography.headlineLargeEmphasized
-                            else -> MaterialTheme.typography.headlineSmallEmphasized
-                        },
-                        maxLines = 1, overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.semantics { heading() })
-                },
-                subtitle = subtitle?.let { text ->
-                    { expanded ->
-                        Text(text,
-                            style = if (expanded) MaterialTheme.typography.bodySmall
-                                else MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1, overflow = TextOverflow.Ellipsis)
+            TopAppBar(
+                title = {
+                    Column {
+                        Text(title,
+                            style = if (large) MaterialTheme.typography.headlineSmallEmphasized
+                                else MaterialTheme.typography.titleLargeEmphasized,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.semantics { heading() })
+                        if (subtitle != null) {
+                            Text(subtitle,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
                     }
                 },
                 navigationIcon = navigation,
-                expandedHeight = if (large) {
-                    if (subtitle != null) TopAppBarDefaults.LargeFlexibleAppBarWithSubtitleExpandedHeight
-                    else TopAppBarDefaults.LargeFlexibleAppBarWithoutSubtitleExpandedHeight
-                } else {
-                    if (subtitle != null) TopAppBarDefaults.MediumFlexibleAppBarWithSubtitleExpandedHeight
-                    else TopAppBarDefaults.MediumFlexibleAppBarWithoutSubtitleExpandedHeight
-                },
                 colors = colors, scrollBehavior = scroll,
             )
         },
@@ -436,7 +428,7 @@ internal fun RollingNumberText(
             val direction = if (targetState >= initialState) 1 else -1
             (slideInVertically(ExpressiveMotion.spatialFast()) { direction * it / 2 } +
                 fadeIn(ExpressiveMotion.effectsFast()))
-                .togetherWith(
+                .with(
                     slideOutVertically(ExpressiveMotion.spatialFast()) { -direction * it / 2 } +
                         fadeOut(ExpressiveMotion.effectsFast()),
                 )

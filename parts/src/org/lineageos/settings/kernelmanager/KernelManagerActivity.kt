@@ -9,7 +9,11 @@
  *      http://www.apache.org/licenses/LICENSE-2.0
  */
 
+@file:OptIn(androidx.compose.animation.ExperimentalAnimationApi::class, androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package org.lineageos.settings.kernelmanager
+
+import androidx.compose.animation.with
 
 import org.lineageos.settings.ui.compat.*
 
@@ -17,7 +21,7 @@ import android.os.Bundle
 import android.widget.Toast
 import org.lineageos.settings.PartsComposeActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
+import org.lineageos.settings.ui.compat.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -28,7 +32,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -377,7 +380,7 @@ private fun CpuMetricColumn(title: String, value: String) {
             targetState = value,
             transitionSpec = {
                 (fadeIn(ExpressiveMotion.effectsFast()) + scaleIn(ExpressiveMotion.spatialFast(), initialScale = 0.94f))
-                    .togetherWith(fadeOut(ExpressiveMotion.effectsFast()))
+                    .with(fadeOut(ExpressiveMotion.effectsFast()))
             },
             label = "cpu_metric_anim"
         ) { targetValue ->

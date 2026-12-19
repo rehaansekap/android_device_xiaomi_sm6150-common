@@ -18,6 +18,7 @@
 @file:OptIn(
     androidx.compose.foundation.ExperimentalFoundationApi::class,
     androidx.compose.material3.ExperimentalMaterial3Api::class,
+    androidx.compose.animation.ExperimentalAnimationApi::class,
 )
 
 package org.lineageos.settings.saturation
@@ -32,7 +33,7 @@ import android.os.RemoteException
 import android.os.ServiceManager
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
+import org.lineageos.settings.ui.compat.enableEdgeToEdge
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Image
@@ -79,7 +80,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
+import org.lineageos.settings.ui.compat.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -195,7 +196,7 @@ private fun SaturationScreen(
             R.drawable.image_preview3,
         )
     }
-    val pagerState = rememberPagerState(pageCount = { previewImages.size })
+    val pagerState = rememberPagerState()
     var value by remember { mutableIntStateOf(initialValue) }
     var menuExpanded by remember { mutableStateOf(false) }
     val listState = rememberLazyListState()
@@ -444,6 +445,7 @@ private fun PreviewCarousel(
         Column(modifier = Modifier.padding(8.dp)) {
             val innerShape = ExpressiveShapes.opticalInnerShape(ExpressiveShapes.CornerExtraLarge, 8.dp)
             HorizontalPager(
+                pageCount = images.size,
                 state = pagerState,
                 modifier = Modifier
                     .fillMaxWidth()

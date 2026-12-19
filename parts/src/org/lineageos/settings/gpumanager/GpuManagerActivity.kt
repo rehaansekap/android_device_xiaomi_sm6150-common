@@ -14,7 +14,7 @@ package org.lineageos.settings.gpumanager
 import android.os.Bundle
 import org.lineageos.settings.PartsComposeActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
+import org.lineageos.settings.ui.compat.enableEdgeToEdge
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.lineageos.settings.gpumanager.ui.GpuManagerScreen
 import org.lineageos.settings.ui.theme.ExpressiveTheme

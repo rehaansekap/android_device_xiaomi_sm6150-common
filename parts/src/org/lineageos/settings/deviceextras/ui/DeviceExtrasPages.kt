@@ -1,5 +1,9 @@
 @file:OptIn(
     androidx.compose.material3.ExperimentalMaterial3Api::class,
+    androidx.compose.animation.ExperimentalAnimationApi::class,
+    androidx.compose.ui.ExperimentalComposeUiApi::class,
+    androidx.compose.foundation.layout.ExperimentalLayoutApi::class,
+    androidx.compose.foundation.ExperimentalFoundationApi::class,
 )
 
 package org.lineageos.settings.deviceextras.ui
@@ -101,14 +105,13 @@ internal fun ThermalAppsPage(state: DeviceExtrasState, model: DeviceExtrasViewMo
                         AnimatedVisibility(query.isNotEmpty(),
                             enter = fadeIn(ExpressiveMotion.effectsFast()),
                             exit = fadeOut(ExpressiveMotion.effectsFast())) {
-                            IconButton(onClick = touchAction { query = "" }, shapes = IconButtonDefaults.shapes()) {
+                            IconButton(onClick = touchAction { query = "" }) {
                                 Icon(Icons.Default.Close, stringResource(R.string.device_clear_search))
                             }
                         }
                     },
-                    colors = TextFieldDefaults.colors(
-                        focusedContainerColor = MaterialTheme.colorScheme.surfaceBright,
-                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceBright,
+                    colors = TextFieldDefaults.textFieldColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceBright,
                         focusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent,
                         unfocusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent,
                     ),
@@ -117,7 +120,7 @@ internal fun ThermalAppsPage(state: DeviceExtrasState, model: DeviceExtrasViewMo
                 )
                 Row(
                     Modifier.fillMaxWidth().padding(vertical = 12.dp).selectableGroup(),
-                    horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     val filters = listOf(
@@ -143,40 +146,42 @@ internal fun ThermalAppsPage(state: DeviceExtrasState, model: DeviceExtrasViewMo
                                 else MaterialTheme.colorScheme.onSurfaceVariant,
                             ExpressiveMotion.effectsFast(), label = "appFilterForeground",
                         )
-                        ToggleButton(
-                            checked = active,
-                            onCheckedChange = { if (!active) click() },
-                            interactionSource = interaction,
+                        Surface(
+                            selected = active,
+                            onClick = { if (!active) click() },
+                            shape = if (index == 0) RoundedCornerShape(topStart = 24.dp, bottomStart = 24.dp, topEnd = 4.dp, bottomEnd = 4.dp)
+                                else RoundedCornerShape(topEnd = 24.dp, bottomEnd = 24.dp, topStart = 4.dp, bottomStart = 4.dp),
+                            color = container,
+                            contentColor = foreground,
                             modifier = Modifier.weight(widthWeight).heightIn(min = 48.dp).clearAndSetSemantics {
                                 role = Role.RadioButton
                                 selected = active
                                 contentDescription = label
                                 onClick { if (!active) click(); true }
                             },
-                            shapes = if (index == 0) ButtonGroupDefaults.connectedLeadingButtonShapes()
-                                else ButtonGroupDefaults.connectedTrailingButtonShapes(),
-                            colors = ToggleButtonDefaults.toggleButtonColors(
-                                containerColor = container, contentColor = foreground,
-                                checkedContainerColor = container, checkedContentColor = foreground,
-                            ),
-                            elevation = null,
                         ) {
-                            AnimatedVisibility(
-                                visible = active,
-                                enter = fadeIn(ExpressiveMotion.effectsFast()) + expandHorizontally(ExpressiveMotion.spatialFast()),
-                                exit = fadeOut(ExpressiveMotion.effectsFast()) + shrinkHorizontally(ExpressiveMotion.spatialFast()),
+                            Row(
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.Center,
                             ) {
-                                Row {
-                                    Icon(Icons.Default.Check, null, Modifier.size(18.dp))
-                                    Spacer(Modifier.width(6.dp))
+                                AnimatedVisibility(
+                                    visible = active,
+                                    enter = fadeIn(ExpressiveMotion.effectsFast()) + expandHorizontally(ExpressiveMotion.spatialFast()),
+                                    exit = fadeOut(ExpressiveMotion.effectsFast()) + shrinkHorizontally(ExpressiveMotion.spatialFast()),
+                                ) {
+                                    Row {
+                                        Icon(Icons.Default.Check, null, Modifier.size(18.dp))
+                                        Spacer(Modifier.width(6.dp))
+                                    }
                                 }
+                                Text(
+                                    label,
+                                    style = if (active) MaterialTheme.typography.labelLargeEmphasized
+                                        else MaterialTheme.typography.labelLarge,
+                                    maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                )
                             }
-                            Text(
-                                label,
-                                style = if (active) MaterialTheme.typography.labelLargeEmphasized
-                                    else MaterialTheme.typography.labelLarge,
-                                maxLines = 1, overflow = TextOverflow.Ellipsis,
-                            )
                         }
                     }
                 }
@@ -184,14 +189,14 @@ internal fun ThermalAppsPage(state: DeviceExtrasState, model: DeviceExtrasViewMo
                     Column(Modifier.fillMaxWidth().padding(32.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                        LoadingIndicator()
+                        CircularProgressIndicator()
                         Text(stringResource(R.string.thermal_limiter_apps_loading),
                             style = MaterialTheme.typography.bodyMedium)
                     }
                 } else if (state.appsFailed) {
                     StatusCard(stringResource(R.string.device_apps_load_error), isError = true) {
                         FilledTonalButton(
-                            onClick = touchAction(model::loadApps), shapes = ButtonDefaults.shapes(),
+                            onClick = touchAction(model::loadApps),
                         ) {
                             Text(stringResource(R.string.device_retry),
                                 style = MaterialTheme.typography.labelLargeEmphasized)
@@ -215,10 +220,8 @@ internal fun ThermalAppsPage(state: DeviceExtrasState, model: DeviceExtrasViewMo
                             onClick = toggle, checked = checked, selected = checked,
                             role = Role.Checkbox, enabled = enabled,
                             first = index == 0, last = index == visibleApps.lastIndex,
-                            modifier = Modifier.animateItem(
-                                fadeInSpec = ExpressiveMotion.effectsFast(),
-                                placementSpec = ExpressiveMotion.spatialDefault(),
-                                fadeOutSpec = ExpressiveMotion.effectsFast(),
+                            modifier = Modifier.animateItemPlacement(
+                                ExpressiveMotion.spatialDefault(),
                             ).fillMaxWidth(),
                             leadingContent = {
                                 val icon = app.icon
@@ -295,7 +298,6 @@ internal fun ThermalThresholdsPage(state: DeviceExtrasState, model: DeviceExtras
                     FilledTonalButton(
                         onClick = touchAction(model::resetThresholds),
                         enabled = enabled && (state.warm != 40 || state.high != 43 || state.critical != 45),
-                        shapes = ButtonDefaults.shapes(),
                         modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
                     ) {
                         Icon(Icons.Default.Refresh, null, Modifier.size(20.dp))

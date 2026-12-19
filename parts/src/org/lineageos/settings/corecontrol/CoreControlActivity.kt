@@ -25,7 +25,7 @@ import android.widget.Toast
 import org.lineageos.settings.PartsComposeActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
+import org.lineageos.settings.ui.compat.enableEdgeToEdge
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background

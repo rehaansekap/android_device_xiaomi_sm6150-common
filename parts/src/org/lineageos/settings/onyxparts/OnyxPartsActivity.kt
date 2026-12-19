@@ -20,7 +20,7 @@ import android.os.Bundle
 import org.lineageos.settings.PartsComposeActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
+import org.lineageos.settings.ui.compat.enableEdgeToEdge
 
 class OnyxPartsActivity : PartsComposeActivity() {
 

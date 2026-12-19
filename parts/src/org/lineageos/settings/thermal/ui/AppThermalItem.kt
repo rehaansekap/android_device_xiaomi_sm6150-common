@@ -4,6 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package org.lineageos.settings.thermal.ui
 
 import org.lineageos.settings.ui.compat.*

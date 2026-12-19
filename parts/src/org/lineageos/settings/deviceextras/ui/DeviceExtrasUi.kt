@@ -1,11 +1,15 @@
 
+@file:OptIn(androidx.compose.animation.ExperimentalAnimationApi::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class, androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package org.lineageos.settings.deviceextras.ui
+
+import androidx.compose.animation.with
 
 import org.lineageos.settings.ui.compat.*
 
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
+import org.lineageos.settings.ui.compat.enableEdgeToEdge
 import androidx.compose.animation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -106,12 +110,12 @@ private fun DeviceExtrasHome(
                 transitionSpec = {
                     (fadeIn(ExpressiveMotion.effectsDefault()) +
                         scaleIn(initialScale = 0.96f, animationSpec = ExpressiveMotion.spatialDefault()))
-                        .togetherWith(fadeOut(ExpressiveMotion.effectsFast()))
+                        .with(fadeOut(ExpressiveMotion.effectsFast()))
                 },
             ) { loading ->
                 if (loading) {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        LoadingIndicator()
+                        CircularProgressIndicator()
                     }
                 } else {
                     LazyColumn(
@@ -123,7 +127,7 @@ private fun DeviceExtrasHome(
                             item {
                                 StatusCard(stringResource(R.string.device_settings_load_error), isError = true) {
                                     FilledTonalButton(
-                                        onClick = touchAction(model::retryRefresh), shapes = ButtonDefaults.shapes(),
+                                        onClick = touchAction(model::retryRefresh),
                                     ) {
                                         Text(stringResource(R.string.device_retry),
                                             style = MaterialTheme.typography.labelLargeEmphasized)

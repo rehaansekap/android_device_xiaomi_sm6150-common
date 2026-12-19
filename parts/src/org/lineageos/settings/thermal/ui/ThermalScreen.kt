@@ -4,6 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.animation.ExperimentalAnimationApi::class)
+
 package org.lineageos.settings.thermal.ui
 
 import org.lineageos.settings.ui.compat.*
@@ -368,10 +370,8 @@ fun M3ExpressiveSearchBox(
                 color = MaterialTheme.colorScheme.onSurface
             ),
             singleLine = true,
-            colors = TextFieldDefaults.colors(
-                focusedContainerColor = Color.Transparent,
-                unfocusedContainerColor = Color.Transparent,
-                disabledContainerColor = Color.Transparent,
+            colors = TextFieldDefaults.textFieldColors(
+                containerColor = Color.Transparent,
                 focusedIndicatorColor = Color.Transparent,
                 unfocusedIndicatorColor = Color.Transparent,
                 disabledIndicatorColor = Color.Transparent

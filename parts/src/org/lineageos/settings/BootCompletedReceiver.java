@@ -33,9 +33,14 @@ public class BootCompletedReceiver extends BroadcastReceiver {
     public void onReceive(final Context context, Intent intent) {
         if (DEBUG) Log.i(TAG, "Received intent: " + intent.getAction());
         switch (intent.getAction()) {
-            case Intent.ACTION_LOCKED_BOOT_COMPLETED -> handleLockedBootCompleted(context);
-            case Intent.ACTION_BOOT_COMPLETED -> handleBootCompleted();
-            default -> {}
+            case Intent.ACTION_LOCKED_BOOT_COMPLETED:
+                handleLockedBootCompleted(context);
+                break;
+            case Intent.ACTION_BOOT_COMPLETED:
+                handleBootCompleted();
+                break;
+            default:
+                break;
         }
     }
 

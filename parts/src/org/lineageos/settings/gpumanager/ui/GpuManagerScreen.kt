@@ -9,7 +9,11 @@
  *      http://www.apache.org/licenses/LICENSE-2.0
  */
 
+@file:OptIn(androidx.compose.animation.ExperimentalAnimationApi::class, androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package org.lineageos.settings.gpumanager.ui
+
+import androidx.compose.animation.with
 
 import org.lineageos.settings.ui.compat.*
 
@@ -22,7 +26,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -374,7 +377,7 @@ fun InfoColumn(title: String, value: String) {
             targetState = value,
             transitionSpec = {
                 (fadeIn(ExpressiveMotion.effectsFast()) + scaleIn(ExpressiveMotion.spatialFast(), initialScale = 0.94f))
-                    .togetherWith(fadeOut(ExpressiveMotion.effectsFast()))
+                    .with(fadeOut(ExpressiveMotion.effectsFast()))
             },
             label = "value_anim"
         ) { targetValue ->

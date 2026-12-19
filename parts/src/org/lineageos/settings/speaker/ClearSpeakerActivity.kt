@@ -11,7 +11,7 @@ import org.lineageos.settings.ui.compat.*
 import android.os.Bundle
 import org.lineageos.settings.PartsComposeActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
+import org.lineageos.settings.ui.compat.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface

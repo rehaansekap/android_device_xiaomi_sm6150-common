@@ -14,39 +14,29 @@
  * limitations under the License.
  */
 
+@file:OptIn(androidx.compose.animation.ExperimentalAnimationApi::class)
+
 package org.lineageos.settings.deviceextras.ui
+
+import androidx.compose.animation.with
 
 import org.lineageos.settings.ui.compat.*
 
-import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.SeekableTransitionState
-import androidx.compose.animation.core.rememberTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.LayoutDirection
-import kotlinx.coroutines.CancellationException
 import org.lineageos.settings.ui.theme.ExpressiveMotion
 
 @Composable
@@ -56,49 +46,22 @@ internal fun ExtrasPageTransition(
     onBack: () -> Unit,
     content: @Composable (String) -> Unit,
 ) {
-    val navigation = remember { SeekableTransitionState(page) }
-    val transition = rememberTransition(navigation, label = "deviceExtrasNavigation")
-    var predictingBack by remember { mutableStateOf(false) }
-    var backSequence by remember { mutableIntStateOf(0) }
-    val committedPage by rememberUpdatedState(page)
     val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
 
-    LaunchedEffect(page, predictingBack, backSequence) {
-        if (!predictingBack) navigation.animateTo(page)
-    }
-    PredictiveBackHandler(enabled = canGoBack) { progress ->
-        val sequence = ++backSequence
-        val gesturePage = committedPage
-        var started = false
-        predictingBack = true
-        try {
-            progress.collect { event ->
-                if (!started) {
-                    navigation.snapTo(gesturePage)
-                    started = true
-                }
-                navigation.seekTo(event.progress, targetState = "home")
-            }
-            if (backSequence == sequence && committedPage == gesturePage) onBack()
-        } catch (_: CancellationException) {
-        } finally {
-            if (backSequence == sequence) predictingBack = false
-        }
-    }
-
     Box(Modifier.fillMaxSize().clipToBounds().background(MaterialTheme.colorScheme.surfaceContainer)) {
-        transition.AnimatedContent(
+        AnimatedContent(
+            targetState = page,
             modifier = Modifier.fillMaxSize(),
             transitionSpec = {
                 if (targetState == "home") {
                     (slideInHorizontally(ExpressiveMotion.spatialDefault()) { -direction * it / 4 } +
                         fadeIn(ExpressiveMotion.effectsDefault()))
-                        .togetherWith(slideOutHorizontally(ExpressiveMotion.spatialDefault()) { direction * it })
+                        .with(slideOutHorizontally(ExpressiveMotion.spatialDefault()) { direction * it })
                         .apply { targetContentZIndex = 0f }
                         .using(null)
                 } else {
                     slideInHorizontally(ExpressiveMotion.spatialDefault()) { direction * it }
-                        .togetherWith(slideOutHorizontally(ExpressiveMotion.spatialDefault()) { -direction * it / 4 } +
+                        .with(slideOutHorizontally(ExpressiveMotion.spatialDefault()) { -direction * it / 4 } +
                             fadeOut(ExpressiveMotion.effectsDefault()))
                         .apply { targetContentZIndex = 1f }
                         .using(null)
@@ -107,15 +70,6 @@ internal fun ExtrasPageTransition(
         ) { destination ->
             val semantics = if (destination == page) Modifier else Modifier.clearAndSetSemantics {}
             Box(Modifier.fillMaxSize().then(semantics)) { content(destination) }
-        }
-        if (predictingBack || transition.currentState != page || transition.targetState != page) {
-            Box(Modifier.fillMaxSize().pointerInput(Unit) {
-                awaitPointerEventScope {
-                    while (true) {
-                        awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
-                    }
-                }
-            })
         }
     }
 }

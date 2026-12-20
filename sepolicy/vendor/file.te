@@ -3,3 +3,6 @@ type sysfs_torch, fs_type, sysfs_type;
 
 # Touchpanel
 type sysfs_touchpanel, fs_type, sysfs_type;
+
+# KGSL max gpuclk (type missing from ArrowOS 13 qcom sepolicy)
+type vendor_sysfs_kgsl_max_gpuclk, sysfs_type, fs_type;

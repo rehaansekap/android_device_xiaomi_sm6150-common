@@ -70,3 +70,6 @@
 
 # Vendor init shell scripts
 /vendor/bin/init\.qti\.early_init\.sh                                u:object_r:vendor_qti_init_shell_exec:s0
+
+# KGSL max gpuclk
+/sys/devices(/platform)?/soc/[a-f0-9]+.qcom,kgsl-3d0/kgsl/kgsl-3d0/max_gpuclk u:object_r:vendor_sysfs_kgsl_max_gpuclk:s0

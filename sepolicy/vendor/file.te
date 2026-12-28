@@ -3,3 +3,6 @@ type sysfs_torch, fs_type, sysfs_type;
 
 # Touchpanel
 type sysfs_touchpanel, fs_type, sysfs_type;
+
+# IR (Lineage sepolicy is not present in AOSPA)
+type lirc_device, dev_type;

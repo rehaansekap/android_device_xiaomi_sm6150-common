@@ -104,16 +104,14 @@ TARGET_USES_ION := true
 -include vendor/lineage/config/BoardConfigReservedSize.mk
 -include vendor/halcyon/config/BoardConfigReservedSize.mk
 
-ifeq (,$(filter true, $(WITHOUT_RESERVED_SIZE) $(WITH_GMS)))
-    # Vanilla: extra headroom (~1 GiB per GApps partition) so GApps/MicroG
-    # installers fit after flashing. vendor/odm untouched: GApps never go there.
-    BOARD_PRODUCTIMAGE_EXTFS_INODE_COUNT := -1
-    BOARD_SYSTEMIMAGE_EXTFS_INODE_COUNT := -1
-    BOARD_SYSTEM_EXTIMAGE_EXTFS_INODE_COUNT := -1
-    BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 2306867200
-    BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 1153433600
-    BOARD_SYSTEM_EXTIMAGE_PARTITION_RESERVED_SIZE := 1048576000
-endif
+# AOSPA/CLO A17 GMS build: keep the reserved sizes small so the generated
+# dynamic_partitions_op_list fits the 9.12 GiB super partition.
+BOARD_PRODUCTIMAGE_EXTFS_INODE_COUNT := -1
+BOARD_SYSTEMIMAGE_EXTFS_INODE_COUNT := -1
+BOARD_SYSTEM_EXTIMAGE_EXTFS_INODE_COUNT := -1
+BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 268435456
+BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 134217728
+BOARD_SYSTEM_EXTIMAGE_PARTITION_RESERVED_SIZE := 134217728
 
 BOARD_FLASH_BLOCK_SIZE := 262144 # (BOARD_KERNEL_PAGESIZE * 64)
 
@@ -145,6 +143,7 @@ TARGET_VENDOR_PROP += $(COMMON_PATH)/vendor.prop
 
 # QCOM
 BOARD_USES_QCOM_HARDWARE := true
+BUILD_BROKEN_PREBUILT_ELF_FILES := true
 
 # Recovery
 # Build tanpa recovery.img (agar custom recovery seperti OrangeFox tidak tertimpa)
@@ -173,7 +172,7 @@ TARGET_SEPOLICY_DIR := msmsteppe
 -include device/lineage/sepolicy/libperfmgr/sepolicy.mk
 -include device/bliss/sepolicy/libion/sepolicy.mk
 -include device/bliss/sepolicy/libperfmgr/sepolicy.mk
-include device/qcom/sepolicy_vndr/SEPolicy.mk
+include device/qcom/sepolicy_vndr/legacy-um/SEPolicy.mk
 
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/private
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/public

@@ -21,7 +21,8 @@ android_app {
     use_embedded_native_libs: true,
     overrides: ["MusicFX"],
     static_libs: [
-        "org.lineageos.settings.resources",
+        "co.aospa.resources",
+        "SettingsLibSettingsTheme",
         "androidx.activity_activity-compose",
         "androidx.compose.animation_animation",
         "androidx.compose.animation_animation-core",

@@ -3,3 +3,6 @@ vendor_public_prop(elliptic_ultrasound_prop)
 
 # WiFi
 vendor_internal_prop(vendor_wcnss_service_prop)
+
+# Power HAL (Lineage libperfmgr sepolicy not present in AOSPA)
+vendor_internal_prop(vendor_power_prop)

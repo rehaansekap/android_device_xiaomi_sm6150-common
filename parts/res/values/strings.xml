@@ -210,4 +210,17 @@
     <!-- Doze Help Dialog -->
     <string name="doze_settings_help_title">Help</string>
     <string name="doze_settings_help_text">These features use sensor events to launch a doze notification pulse. The chosen sensor is only enabled when the device receives a notification, this helps to reduce battery usage. There is also an option to enable the chosen sensor as soon as the screen turns off, this will cause higher battery usage.</string>
+
+    <!-- Doze brightness (previously provided by org.lineageos.settings.resources) -->
+    <string name="doze_brightness_title">Always on brightness</string>
+    <string name="doze_brightness_summary"><xliff:g id="mode" example="Low brightness">%s</xliff:g> mode is enabled</string>
+    <string name="doze_brightness_low">Low brightness</string>
+    <string name="doze_brightness_high">High brightness</string>
+    <string name="doze_brightness_adaptive">Adaptive brightness</string>
+    <!-- Thermal modes -->
+    <string name="thermal_tile_label">Thermal mode</string>
+    <string name="thermal_mode_default">Default</string>
+    <string name="thermal_mode_battery_saver">Battery saver</string>
+    <string name="thermal_mode_gaming">Gaming</string>
+    <string name="thermal_mode_performance">Performance</string>
 </resources>

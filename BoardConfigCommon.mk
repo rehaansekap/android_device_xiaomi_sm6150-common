@@ -85,6 +85,13 @@ TARGET_KERNEL_SOURCE := kernel/xiaomi/sm6150
 TARGET_KERNEL_CLANG_VERSION := r563880c
 TARGET_KERNEL_NO_GCC := true
 
+# AOSPA/CLO kernel build (device/qcom/kernelscripts): kernel is arm64 and the
+# tree has no aarch64/arm GNU cross toolchain, so build with full LLVM.
+TARGET_KERNEL_ARCH := arm64
+KERNEL_LLVM_SUPPORT := true
+KERNEL_FULL_LLVM := true
+KERNEL_CLANG_VERSION := r563880c
+
 BOARD_KERNEL_CMDLINE := console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0x880000
 BOARD_KERNEL_CMDLINE += androidboot.hardware=qcom androidboot.console=ttyMSM0
 BOARD_KERNEL_CMDLINE += service_locator.enable=1

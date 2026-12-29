@@ -67,4 +67,5 @@
 
 # QCOM mount point symlinks created by vendor/qcom/opensource/core-utils
 /dcp_firmware        u:object_r:rootfs:s0
+/dsp                 u:object_r:rootfs:s0
 /soccp_firmware      u:object_r:rootfs:s0

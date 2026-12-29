@@ -87,6 +87,11 @@ TARGET_KERNEL_NO_GCC := true
 
 # AOSPA/CLO kernel build (device/qcom/kernelscripts): kernel is arm64 and the
 # tree has no aarch64/arm GNU cross toolchain, so build with full LLVM.
+# Lineage power-libperfmgr (android.hardware.power IPower v7) is the power HAL;
+# skip device/qcom/common's legacy qcom power-v6 HAL (power-v6.xml conflicts
+# with android.hardware.power-service.lineage.xml in VINTF).
+TARGET_PROVIDES_POWERHAL := true
+
 TARGET_KERNEL_ARCH := arm64
 KERNEL_LLVM_SUPPORT := true
 KERNEL_FULL_LLVM := true

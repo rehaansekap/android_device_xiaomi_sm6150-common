@@ -39,6 +39,7 @@
 #include <healthhalutils/HealthHalUtils.h>
 #include <hidl/HidlTransportSupport.h>
 #include <thread>
+#include <mutex>
 #include <log_util.h>
 
 using android::hardware::interfacesEqual;

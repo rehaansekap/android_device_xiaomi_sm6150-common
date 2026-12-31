@@ -36,3 +36,4 @@ libVDSuperPhotoAPI.so
 libxmi_hdr_checker.so 64
 libxmi_high_dynamic_range.so 64
 libxml2_vendor.so 64
+libOpenCL_adreno.so

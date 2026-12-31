@@ -161,8 +161,8 @@ TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 
-# Compression
-PRODUCT_FS_COMPRESSION := 1
+# Compression disabled: f2fs compression options removed from fstab for kernel compatibility
+# PRODUCT_FS_COMPRESSION := 1
 
 # RIL
 ENABLE_VENDOR_RIL_SERVICE := true

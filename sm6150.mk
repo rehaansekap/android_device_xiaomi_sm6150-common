@@ -29,6 +29,26 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 $(call inherit-product-if-exists, hardware/qcom-caf/common/common.mk)
 
 
+
+# MiuiCamera (sweet2-miuicamera)
+$(call inherit-product-if-exists, vendor/xiaomi/sweet2-miuicamera/sweet2-miuicamera-vendor.mk)
+$(call soong_config_set,camera,package_name,com.xiaomi.sessionparams.clientName)
+$(call soong_config_set_bool,camera,uses_miui_camera,true)
+
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.com.google.lens.oem_camera_package=com.android.camera \
+    ro.product.mod_device=sweet2_global \
+    ro.product.marketname=Redmi Note 12 Pro 4G \
+    camera.disable_zsl_mode=true \
+    ro.miui.notch=1
+
+PRODUCT_SYSTEM_PROPERTIES += \
+    persist.vendor.camera.privapp.list=com.android.camera \
+    persist.sys.cam.skip_detach_image=true
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/camera-support/init/init.miuicamera.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.miuicamera.rc
+
 # Additional native libraries
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/public.libraries.txt:$(TARGET_COPY_OUT_VENDOR)/etc/public.libraries.txt
